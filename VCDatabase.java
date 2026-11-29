@@ -2,6 +2,7 @@ import java.io.File;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.util.Scanner;
 
@@ -34,5 +35,34 @@ public class VCDatabase {
     // Connection to the database
     static Connection connect() throws SQLException, IOException {
         return DriverManager.getConnection(url, username, readPassword());
+    }
+
+    // Joanna - Inserts an accepted vehicle into the vehicles table
+    public static void insertVehicle(String submitTime, String ownerID, String licensePlate,
+                                     String vehicleModel, String vehicleType, String residencyTime)
+                                     throws SQLException, IOException {
+
+        Connection connection = connect();
+
+        String sql = "INSERT INTO vehicles "
+                + "(submit_time, owner_id, license_plate, vehicle_model, vehicle_type, residency_time) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
+
+        // Each value gets filled in
+        PreparedStatement statement = connection.prepareStatement(sql);
+        statement.setString(1, submitTime);
+        statement.setString(2, ownerID);
+        statement.setString(3, licensePlate);
+        statement.setString(4, vehicleModel);
+        statement.setString(5, vehicleType);
+        statement.setString(6, residencyTime);
+
+        int row = statement.executeUpdate();
+
+        if (row > 0) {
+            System.out.println("Vehicle was inserted!");
+        }
+
+        connection.close();
     }
 }

@@ -8,6 +8,7 @@ import java.io.DataOutputStream;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.net.Socket;
+import java.sql.SQLException;
 
 public class Request {
 
@@ -43,6 +44,33 @@ public class Request {
             socket.close();
         } catch (IOException ex) {
             System.out.println("Could not close the connection: " + ex.getMessage());
+        }
+    }
+
+    // Joanna - Finds the value after a label
+    private String getValue(String label) {
+        String[] lines = record.split("\n");
+
+        for (int i = 0; i < lines.length; i++) {
+            if (lines[i].startsWith(label + ": ")) {
+                return lines[i].substring(label.length() + 2);
+            }
+        }
+
+        return "";
+    }
+
+    // Joanna - Inserts the request into the database
+    public void saveToDatabase() throws SQLException, IOException {
+        if (userType.equals("Owner")) {
+            VCDatabase.insertVehicle(
+                    getValue("Time"),
+                    getValue("Owner ID"),
+                    getValue("License Plate"),
+                    getValue("Vehicle Model"),
+                    getValue("Vehicle Type"),
+                    getValue("Residency Time")
+            );
         }
     }
 
