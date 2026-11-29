@@ -8,3 +8,4 @@ owner_transactions.txt
 job_id_counter.txt
 accounts.txt
 controller_accounts.txt
+db_password.txt
