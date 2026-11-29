@@ -506,6 +506,25 @@ public class Main {
 
                     if (userType.getSelectedItem().equals("Owner")) {
 
+                        // Zohaib - Owner information for the VC Controller
+                        OwnerRegistrationData ownerData = new OwnerRegistrationData(
+                                ownerID.getText(),
+                                licensePlate.getText(),
+                                vehicleModel.getText(),
+                                (String) vehicleType.getSelectedItem(),
+                                residencyTime.describe()
+                        );
+
+                        if (!ownerData.isValid()) {
+                            JOptionPane.showMessageDialog(
+                                    frame,
+                                    "Owner information is missing",
+                                    "Submit Error",
+                                    JOptionPane.ERROR_MESSAGE
+                            );
+                            return;
+                        }
+
                         // Zohaib - Connect Owner and Vehicle classes
                         String selectedType = (String) vehicleType.getSelectedItem();
 
@@ -524,15 +543,8 @@ public class Main {
                         System.out.println("Owner ID: " + vehicle.getOwner().getUserID());
                         System.out.println("Vehicles: " + vehicle.getOwner().getVehicles().size());
 
-                        // Owner info
-                        writer.write("Owner ID: " + ownerID.getText() + "\n");
-                        writer.write("License Plate: " + licensePlate.getText() + "\n");
-                        writer.write("Vehicle Model: " + vehicleModel.getText() + "\n");
-
-                        // Zohaib - Save selected vehicle type
-                        writer.write("Vehicle Type: " + vehicleType.getSelectedItem() + "\n");
-
-                        writer.write("Residency Time: " + residencyTime.describe() + "\n");
+                        // Zohaib - Owner info
+                        writer.write(ownerData.getRecord());
 
                         for (JTextField field : ownerFields) {
                             field.setText("");

@@ -5,7 +5,9 @@ public class OwnerRegistrationData {
     private String plate;
     private String model;
     private String type;
-    private double time;
+
+    // Zohaib - Residency time as text, like "2 hours 30 minutes"
+    private String residencyTime;
 
     // Constructor
     public OwnerRegistrationData(
@@ -13,13 +15,13 @@ public class OwnerRegistrationData {
             String plate,
             String model,
             String type,
-            double time) {
+            String residencyTime) {
 
         this.ownerID = ownerID;
         this.plate = plate;
         this.model = model;
         this.type = type;
-        this.time = time;
+        this.residencyTime = residencyTime;
     }
 
     // Check Owner information
@@ -41,7 +43,7 @@ public class OwnerRegistrationData {
             return false;
         }
 
-        if (!Double.isFinite(time) || time <= 0) {
+        if (residencyTime == null || residencyTime.trim().isEmpty()) {
             return false;
         }
 
@@ -57,7 +59,7 @@ public class OwnerRegistrationData {
         record += "License Plate: " + plate.trim() + "\n";
         record += "Vehicle Model: " + model.trim() + "\n";
         record += "Vehicle Type: " + type.trim() + "\n";
-        record += "Residency Time: " + time + " hours\n";
+        record += "Residency Time: " + residencyTime.trim() + "\n";
 
         return record;
     }
