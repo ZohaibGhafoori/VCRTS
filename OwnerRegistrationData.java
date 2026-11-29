@@ -1,3 +1,9 @@
+/* Project: VCRTS
+ * Class: OwnerRegistrationData.java
+ * Author: Ben, Zohaib, Joanna, Felix
+ * Date: November 29, 2026
+ * Holds and checks an Owner's vehicle information before it is sent to the VC Controller.
+ */
 public class OwnerRegistrationData {
 
     // Zohaib - Owner information
