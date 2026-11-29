@@ -86,4 +86,15 @@ public class VCDatabase {
         }
         connection.close();
     }
+
+    // Deletes a job from the jobs table
+    public static void deleteJob(String jobID) throws SQLException, IOException {
+        Connection connection = connect();
+
+        PreparedStatement statement = connection.prepareStatement("DELETE FROM jobs WHERE job_id = ?");
+        statement.setString(1, jobID);
+        statement.executeUpdate();
+
+        connection.close();
+    }
 }

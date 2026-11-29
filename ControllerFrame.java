@@ -238,6 +238,14 @@ public class ControllerFrame {
                     return;
                 }
 
+                // Delete from database
+                try {
+                    VCDatabase.deleteJob(job.getJobID());
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(frame, "Could not delete from the database: " + ex.getMessage());
+                    return;
+                }
+
                 controller.deleteJob(job);
 
                 tableModel.setRowCount(0);
