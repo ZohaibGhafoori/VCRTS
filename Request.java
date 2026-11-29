@@ -60,8 +60,17 @@ public class Request {
         return "";
     }
 
+    // Joanna - gives the job a real ID when accepted (file and database use the same one)
+    private void giveJobID() {
+        if (userType.equals("Client") && record.contains("Job ID: Pending")) {
+            record = record.replace("Job ID: Pending", "Job ID: " + Job.generateJobID());
+        }
+    }
+
     // Joanna - Inserts the request into the database
     public void saveToDatabase() throws SQLException, IOException {
+        giveJobID();
+
         if (userType.equals("Owner")) {
             VCDatabase.insertVehicle(
                     getValue("Time"),
@@ -71,6 +80,11 @@ public class Request {
                     getValue("Vehicle Type"),
                     getValue("Residency Time")
             );
+        }
+        else {
+            // Joanna - client jobs go into the jobs table
+            int priority = Integer.parseInt(getValue("Job Priority"));
+            VCDatabase.insertJob(getValue("Job ID"), getValue("Time"), getValue("Client ID"), getValue("Job Duration"), getValue("Job Deadline"), priority);
         }
     }
 
@@ -82,10 +96,7 @@ public class Request {
             fileName = "owner_transactions.txt";
         }
 
-        // Jobs get their Job ID only when accepted, so rejected jobs don't use up a number
-        if (userType.equals("Client")) {
-            record = record.replace("Job ID: Pending", "Job ID: " + Job.generateJobID());
-        }
+        giveJobID();
 
         FileWriter writer = new FileWriter(fileName, true);
         writer.write(record);

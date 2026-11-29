@@ -65,4 +65,25 @@ public class VCDatabase {
 
         connection.close();
     }
+
+    // Joanna - Adds an accepted job to the jobs table
+    public static void insertJob(String jobID, String submitTime, String clientID, String jobDuration, String jobDeadline, int jobPriority) throws SQLException, IOException {
+        Connection connection = connect();
+
+        String sql = "INSERT INTO jobs (job_id, submit_time, client_id, job_duration, job_deadline, job_priority) VALUES (?, ?, ?, ?, ?, ?)";
+
+        PreparedStatement statement = connection.prepareStatement(sql);
+        statement.setString(1, jobID);
+        statement.setString(2, submitTime);
+        statement.setString(3, clientID);
+        statement.setString(4, jobDuration);
+        statement.setString(5, jobDeadline);
+        statement.setInt(6, jobPriority);
+
+        int row = statement.executeUpdate();
+        if (row > 0) {
+            System.out.println("Job was inserted!");
+        }
+        connection.close();
+    }
 }
