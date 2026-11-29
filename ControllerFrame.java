@@ -261,7 +261,15 @@ public class ControllerFrame {
                     return;
                 }
 
-                // Only accepted requests are saved to the file
+                // Accepted requests are inserted into the database
+                try {
+                    request.saveToDatabase();
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(frame, "Could not save to the database: " + ex.getMessage());
+                    return;
+                }
+
+                // Accepted requests get saved to the file
                 try {
                     request.saveToFile();
                 } catch (java.io.IOException ex) {
