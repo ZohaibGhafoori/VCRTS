@@ -181,7 +181,7 @@ public class ControllerFrame {
                 //System.out.println("jobs scheduled: " + schedule.size());
 
                 if (schedule.size() == 0) {
-                    JOptionPane.showMessageDialog(frame, "There are no jobs to schedule.");
+                    JOptionPane.showMessageDialog(frame, "There are no jobs to schedule.", "Calculate Completion Time", JOptionPane.INFORMATION_MESSAGE);
                     return;
                 }
 
@@ -219,7 +219,7 @@ public class ControllerFrame {
                 int row = jobTable.getSelectedRow();
 
                 if (row == -1) {
-                    JOptionPane.showMessageDialog(frame, "Select a job in the table first.");
+                    JOptionPane.showMessageDialog(frame, "Select a job in the table first.", "Delete Job", JOptionPane.INFORMATION_MESSAGE);
                     return;
                 }
 
@@ -242,7 +242,7 @@ public class ControllerFrame {
                 try {
                     VCDatabase.deleteJob(job.getJobID());
                 } catch (Exception ex) {
-                    JOptionPane.showMessageDialog(frame, "Could not delete from the database: " + ex.getMessage());
+                    JOptionPane.showMessageDialog(frame, "Could not delete from the database: " + ex.getMessage(), "Delete Job", JOptionPane.INFORMATION_MESSAGE);
                     return;
                 }
 
@@ -265,7 +265,7 @@ public class ControllerFrame {
                 Request request = requestList.getSelectedValue();
 
                 if (request == null) {
-                    JOptionPane.showMessageDialog(frame, "You must select a request first.");
+                    JOptionPane.showMessageDialog(frame, "You must select a request first.", "Accept Request", JOptionPane.INFORMATION_MESSAGE);
                     return;
                 }
 
@@ -273,7 +273,7 @@ public class ControllerFrame {
                 try {
                     request.saveToDatabase();
                 } catch (Exception ex) {
-                    JOptionPane.showMessageDialog(frame, "Could not save to the database: " + ex.getMessage());
+                    JOptionPane.showMessageDialog(frame, "Could not save to the database: " + ex.getMessage(), "Accept Request", JOptionPane.INFORMATION_MESSAGE);
                     return;
                 }
 
@@ -281,7 +281,7 @@ public class ControllerFrame {
                 try {
                     request.saveToFile();
                 } catch (java.io.IOException ex) {
-                    JOptionPane.showMessageDialog(frame, "Could not save the request: " + ex.getMessage());
+                    JOptionPane.showMessageDialog(frame, "Could not save the request: " + ex.getMessage(), "Accept Request", JOptionPane.INFORMATION_MESSAGE);
                     return;
                 }
 
@@ -308,7 +308,7 @@ public class ControllerFrame {
                 Request request = requestList.getSelectedValue();
 
                 if (request == null) {
-                    JOptionPane.showMessageDialog(frame, "You must select a request first.");
+                    JOptionPane.showMessageDialog(frame, "You must select a request first.", "Reject Request", JOptionPane.INFORMATION_MESSAGE);
                     return;
                 }
 

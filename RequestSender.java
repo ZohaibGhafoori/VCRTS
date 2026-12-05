@@ -8,6 +8,8 @@ import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.net.Socket;
+import javax.swing.JDialog;
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
@@ -19,9 +21,12 @@ public class RequestSender implements Runnable {
     // The information to save
     private String record;
 
-    public RequestSender(String userType, String record) {
+    private JFrame window;
+
+    public RequestSender(String userType, String record, JFrame window) {
         this.userType = userType;
         this.record = record;
+        this.window = window;
     }
 
     public void run() {
@@ -74,7 +79,12 @@ public class RequestSender implements Runnable {
     private void showMessage(String text) {
         SwingUtilities.invokeLater(new Runnable() {
             public void run() {
-                JOptionPane.showMessageDialog(null, text);
+                window.toFront();
+
+                JOptionPane pane = new JOptionPane(text, JOptionPane.INFORMATION_MESSAGE);
+                JDialog dialog = pane.createDialog(window, userType + " Request");
+                dialog.setAlwaysOnTop(true);
+                dialog.setVisible(true);
             }
         });
     }

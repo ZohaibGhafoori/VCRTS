@@ -600,7 +600,7 @@ public class Main {
 
                     // Joanna - Send it to the VC Controller on its own thread
                     String type = (String) userType.getSelectedItem();
-                    RequestSender sender = new RequestSender(type, writer.toString());
+                    RequestSender sender = new RequestSender(type, writer.toString(), frame);
                     Thread thread = new Thread(sender);
                     thread.start();
 
