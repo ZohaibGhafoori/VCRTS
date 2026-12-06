@@ -102,7 +102,7 @@ public class Main {
         JTextField vehicleModel = new JTextField();
 
         // Zohaib - Vehicle type dropdown
-        String[] vehicleTypes = {"Electric", "Hybrid", "Gas"};
+        String[] vehicleTypes = {"Gas", "Electric", "Hybrid"};
         JComboBox<String> vehicleType = new JComboBox<String>(vehicleTypes);
         DurationInput residencyTime = new DurationInput();
         JTextField[] ownerFields = {ownerID, licensePlate, vehicleModel};
