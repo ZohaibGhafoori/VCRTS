@@ -12,7 +12,7 @@ public class WelcomeFrame {
 
     public static void open(VCController controller) {
 
-        JFrame frame = new JFrame("VCRTS - Welcome");
+        JFrame frame = new JFrame("VCRTS · Welcome");
         frame.setResizable(false);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
